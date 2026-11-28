@@ -32,7 +32,7 @@ const HighlightMatch = ({ text, query }) => {
   if (!query.trim()) return <span>{text}</span>;
   const regex = new RegExp(
     `(${query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`,
-    "gi"
+    "gi",
   );
   const parts = text.split(regex);
   return (
@@ -47,7 +47,7 @@ const HighlightMatch = ({ text, query }) => {
           </mark>
         ) : (
           <span key={i}>{part}</span>
-        )
+        ),
       )}
     </span>
   );
@@ -90,7 +90,7 @@ function SidebarSearch({ allPosts, currentSlug }) {
         (p) =>
           p.slug !== currentSlug &&
           (p.title.toLowerCase().includes(q) ||
-            p.category.toLowerCase().includes(q))
+            p.category.toLowerCase().includes(q)),
       )
       .slice(0, 7);
   }, [allPosts, debouncedQuery, currentSlug]);
@@ -296,7 +296,7 @@ export default function BlogPostDetail() {
                 .replace(/(^-|-$)/g, "");
               generatedToc.push({ id, label: cleanText });
               return `<h2 id="${id}"${attrs}>${text}</h2>`;
-            }
+            },
           );
 
           setTocLinks(generatedToc);
@@ -357,7 +357,7 @@ export default function BlogPostDetail() {
                 p.categories && p.categories.length > 0
                   ? p.categories[0].toUpperCase()
                   : "GENERAL",
-            }))
+            })),
           );
 
           setPopularPosts(formattedOthers.slice(0, 3));
@@ -542,9 +542,28 @@ export default function BlogPostDetail() {
 
                 {/* CENTER: MAIN CONTENT */}
                 <article className="w-full max-w-[800px] mx-auto">
+                  {/* Keep CMS Heading 1 formatting independent of Tailwind class generation. */}
+                  <style>{`
+                    .blog-post-content h1 {
+                      display: block !important;
+                      color: #ffffff !important;
+                      font-size: clamp(2.25rem, 4.5vw, 3rem) !important;
+                      font-weight: 800 !important;
+                      line-height: 1.15 !important;
+                      letter-spacing: -0.035em !important;
+                      margin: 4rem 0 1.5rem !important;
+                    }
+                    .blog-post-content h1 strong,
+                    .blog-post-content h1 em,
+                    .blog-post-content h1 span {
+                      color: inherit !important;
+                      font-size: inherit !important;
+                      font-weight: inherit !important;
+                      line-height: inherit !important;
+                    }
+                  `}</style>
                   <div
-                    className="
-                      text-gray-300
+                    className="blog-post-content text-gray-300
                       [&_h2]:text-3xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:mt-16 [&_h2]:mb-6 [&_h2]:tracking-tight
                       [&_h3]:text-2xl [&_h3]:font-bold[&_h3]:text-white [&_h3]:mt-10 [&_h3]:mb-4
                       [&_p]:text-[18px] [&_p]:leading-[1.8] [&_p]:font-light [&_p]:mb-8
@@ -576,7 +595,6 @@ export default function BlogPostDetail() {
 
                 {/* RIGHT: SIDEBAR */}
                 <aside className="hidden lg:block sticky top-32 space-y-10">
-
                   {/* ✅ NEW: SEARCH WIDGET — top of sidebar */}
                   <SidebarSearch allPosts={allPosts} currentSlug={slug} />
 

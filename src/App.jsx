@@ -31,6 +31,11 @@ import WireframerAILanding from "./components/pages/WireframerAILanding.jsx";
 import VerdictLanding from "./components/pages/VerdictLanding.jsx";
 import ProgrssLanding from "./components/pages/ProgrssLanding.jsx";
 import SummifyLandingNew from "./components/pages/SummifyLandingNew.jsx";
+import ConfettiFlowLanding from "./components/pages/ConfettiFlowLanding.jsx";
+import UploadKitLanding from "./components/pages/UploadKitLanding.jsx";
+import BoardBriefLanding from "./components/pages/BoardBriefLanding.jsx";
+import SecureNotesLanding from "./components/pages/SecureNotesLanding.jsx";
+import DownloaderLanding from "./components/pages/DownloaderLanding.jsx";
 
 const ExplifiedBlog = lazy(() => import("./components/pages/BlogPage"));
 const BlogPostDetail = lazy(() => import("./components/pages/BlogPostDetail"));
@@ -63,6 +68,11 @@ function AppRoutes() {
             <Route path="verdict" element={<VerdictLanding />} />
             <Route path="summify" element={<SummifyLandingNew />} />
             <Route path="progress" element={<ProgrssLanding />} />
+            <Route path="confettiflow" element={<ConfettiFlowLanding />} />
+            <Route path="uploadkit" element={<UploadKitLanding />} />
+            <Route path="boardbrief" element={<BoardBriefLanding />} />
+            <Route path="securenotes" element={<SecureNotesLanding />} />
+            <Route path="downloader" element={<DownloaderLanding />} />
             <Route path="blog" element={<ExplifiedBlog />} />
             <Route path="blog/:slug" element={<BlogPostDetail />} />
             <Route path="about" element={<AboutUs />} />
@@ -73,7 +83,7 @@ function AppRoutes() {
             <Route path="labs" element={<ExplifiedLabs />} />
             <Route path="pricing" element={<PricingPage />} />
             <Route path="checkout" element={<CheckoutPage />} />
-             <Route path="cardlytics/checkout" element={<CheckoutPage />} />
+            <Route path="cardlytics/checkout" element={<CheckoutPage />} />
             <Route path="apps" element={<GamesApp />} />{" "}
             <Route path="apps/neon-drift" element={<NeonDrift />} />
             <Route path="apps/palm-reader" element={<PalmReader />} />

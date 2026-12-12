@@ -36,6 +36,13 @@ import UploadKitLanding from "./components/pages/UploadKitLanding.jsx";
 import BoardBriefLanding from "./components/pages/BoardBriefLanding.jsx";
 import SecureNotesLanding from "./components/pages/SecureNotesLanding.jsx";
 import DownloaderLanding from "./components/pages/DownloaderLanding.jsx";
+import BlogLiftLanding from "./components/pages/BlogLiftLanding.jsx";
+import StockLynLanding from "./components/pages/StockLynLanding.jsx";
+import LocaleMateLanding from "./components/pages/LocaleMateLanding.jsx";
+import UpsellFlowLanding from "./components/pages/UpsellFlowLanding.jsx";
+import CartMendLanding from "./components/pages/CartMendLanding.jsx";
+import CrossCurrencyLanding from "./components/pages/CrossCurrencyLanding.jsx";
+import FormMakerLanding from "./components/pages/FormMakerLanding.jsx";
 
 const ExplifiedBlog = lazy(() => import("./components/pages/BlogPage"));
 const BlogPostDetail = lazy(() => import("./components/pages/BlogPostDetail"));
@@ -73,6 +80,13 @@ function AppRoutes() {
             <Route path="boardbrief" element={<BoardBriefLanding />} />
             <Route path="securenotes" element={<SecureNotesLanding />} />
             <Route path="downloader" element={<DownloaderLanding />} />
+            <Route path="bloglift" element={<BlogLiftLanding />} />
+            <Route path="stocklyn" element={<StockLynLanding />} />
+            <Route path="localemate" element={<LocaleMateLanding />} />
+            <Route path="upsellflow" element={<UpsellFlowLanding />} />
+            <Route path="cartmend" element={<CartMendLanding />} />
+            <Route path="crosscurrency" element={<CrossCurrencyLanding />} />
+            <Route path="formmaker" element={<FormMakerLanding />} />
             <Route path="blog" element={<ExplifiedBlog />} />
             <Route path="blog/:slug" element={<BlogPostDetail />} />
             <Route path="about" element={<AboutUs />} />

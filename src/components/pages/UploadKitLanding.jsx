@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useState, useRef } from "react";
 
 const USE_CASES = [
   {
@@ -306,267 +306,31 @@ const FAQ_ITEMS = [
   },
 ];
 
-function getExt(name) {
-  const m = /\.([a-z0-9]+)$/i.exec(name);
-  return m ? m[1].toLowerCase() : "";
-}
-
-function fmtBytes(b) {
-  return b < 1048576
-    ? Math.max(1, Math.round(b / 1024)) + " KB"
-    : (b / 1048576).toFixed(1) + " MB";
-}
-
 export default function UploadKitLanding() {
   const [activeTab, setActiveTab] = useState("store");
-  const [types, setTypes] = useState({ jpg: true, png: true, pdf: true });
-  const [maxSize, setMaxSize] = useState(10);
-  const [multi, setMulti] = useState(false);
-  const [required, setRequired] = useState(true);
-
-  const [attached, setAttached] = useState([]);
-  const [errMsg, setErrMsg] = useState("");
-  const [isOver, setIsOver] = useState(false);
-  const [isShaking, setIsShaking] = useState(false);
-  const [cartCount, setCartCount] = useState(0);
-  const [orders, setOrders] = useState([]);
-  const [toastMsg, setToastMsg] = useState("");
-  const [toastShow, setToastShow] = useState(false);
   const [visibleScreens, setVisibleScreens] = useState({
     wide: true,
     s1: true,
     s2: true,
   });
-
-  const fileInputRef = useRef(null);
   const playgroundRef = useRef(null);
-  const orderNoRef = useRef(1041);
-  const toastTimerRef = useRef(null);
-  const attachedRef = useRef([]);
-
-  useEffect(() => {
-    attachedRef.current = attached;
-  }, [attached]);
-
-  useEffect(() => {
-    return () => {
-      attachedRef.current.forEach((item) => {
-        if (item.url) URL.revokeObjectURL(item.url);
-      });
-      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-    };
-  }, []);
-
-  const say = useCallback((msg) => {
-    setToastMsg(msg);
-    setToastShow(true);
-    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = setTimeout(() => {
-      setToastShow(false);
-    }, 2200);
-  }, []);
-
-  const acceptList = useCallback(() => {
-    const a = [];
-    if (types.jpg) a.push(".jpg", ".jpeg");
-    if (types.png) a.push(".png");
-    if (types.pdf) a.push(".pdf");
-    return a;
-  }, [types]);
-
-  const hintText = (() => {
-    const names = [];
-    if (types.jpg) names.push("JPG");
-    if (types.png) names.push("PNG");
-    if (types.pdf) names.push("PDF");
-    return (
-      (names.length ? names.join(", ") : "No types allowed") +
-      " · up to " +
-      maxSize +
-      " MB" +
-      (multi ? " · multiple files" : "")
-    );
-  })();
-
-  const triggerFail = useCallback((msg) => {
-    setErrMsg(msg);
-    setIsShaking(false);
-    requestAnimationFrame(() => {
-      setIsShaking(true);
-    });
-  }, []);
-
-  const validateFile = useCallback(
-    (f) => {
-      const e = getExt(f.name);
-      const t = e === "jpeg" ? "jpg" : e;
-      if (!types[t]) {
-        const allowedNames = acceptList()
-          .map((x) => x.slice(1).toUpperCase())
-          .filter((x, i, a) => a.indexOf(x) === i && x !== "JPEG")
-          .join(", ");
-        return (
-          "This field accepts " +
-          (allowedNames || "no allowed types") +
-          " only."
-        );
-      }
-      if (f.size > maxSize * 1048576) {
-        return (
-          f.name +
-          " is " +
-          fmtBytes(f.size) +
-          ". The limit for this field is " +
-          maxSize +
-          " MB."
-        );
-      }
-      return "";
-    },
-    [acceptList, maxSize, types],
-  );
-
-  const addFiles = useCallback(
-    (list) => {
-      setErrMsg("");
-      let arr = Array.from(list);
-      if (!multi) arr = arr.slice(0, 1);
-
-      let nextItems = multi ? [...attachedRef.current] : [];
-      if (!multi) {
-        attachedRef.current.forEach((a) => {
-          if (a.url) URL.revokeObjectURL(a.url);
-        });
-        nextItems = [];
-      }
-
-      for (let i = 0; i < arr.length; i++) {
-        const f = arr[i];
-        const msg = validateFile(f);
-        if (msg) {
-          triggerFail(msg);
-          continue;
-        }
-        const isImg = /^image\//.test(f.type);
-        const url = isImg ? URL.createObjectURL(f) : null;
-        nextItems.push({ file: f, url, rot: 0, isImg });
-      }
-
-      setAttached(nextItems);
-    },
-    [multi, triggerFail, validateFile],
-  );
-
-  const handleRotate = (idx) => {
-    setAttached((prev) =>
-      prev.map((it, i) =>
-        i === idx ? { ...it, rot: (it.rot + 90) % 360 } : it,
-      ),
-    );
-  };
-
-  const handleRemove = (idx) => {
-    setAttached((prev) => {
-      const target = prev[idx];
-      if (target && target.url) URL.revokeObjectURL(target.url);
-      return prev.filter((_, i) => i !== idx);
-    });
-  };
-
-  const handleAddToCart = () => {
-    if (required && !attached.length) {
-      triggerFail("Please upload your artwork before adding to cart.");
-      return;
-    }
-    const nextCart = cartCount + 1;
-    orderNoRef.current += 1;
-    const currentOrderNo = orderNoRef.current;
-    const fileNames = attached.map((a) => a.file.name);
-
-    setCartCount(nextCart);
-    setOrders((prev) => [
-      ...prev,
-      { no: currentOrderNo, files: fileNames, done: false },
-    ]);
-    setAttached([]);
-    setErrMsg("");
-    say(
-      fileNames.length
-        ? "Added to cart with " +
-            fileNames.length +
-            " file" +
-            (fileNames.length > 1 ? "s" : "")
-        : "Added to cart",
-    );
-  };
-
-  const handleToggleOrderDone = (orderNumber) => {
-    setOrders((prev) =>
-      prev.map((o) => (o.no === orderNumber ? { ...o, done: !o.done } : o)),
-    );
-  };
-
-  const handleExportCsv = () => {
-    if (!orders.length) {
-      say("Nothing to export yet.");
-      return;
-    }
-    const rows = [["order", "files", "status"]].concat(
-      orders.map((o) => [
-        "#" + o.no,
-        o.files.join("; "),
-        o.done ? "completed" : "pending",
-      ]),
-    );
-    const csv = rows
-      .map((r) =>
-        r.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(","),
-      )
-      .join("\n");
-    const blob = new Blob([csv], { type: "text/csv" });
-    const u = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = u;
-    a.download = "uploadkit-orders.csv";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(u), 1000);
-    say(
-      "Exported " +
-        orders.length +
-        " order" +
-        (orders.length > 1 ? "s" : "") +
-        " to CSV",
-    );
-  };
 
   const handleGoDemo = () => {
-    const reduce =
+    const reduceMotion =
       typeof window !== "undefined" &&
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     setActiveTab("store");
     playgroundRef.current?.scrollIntoView({
-      behavior: reduce ? "auto" : "smooth",
+      behavior: reduceMotion ? "auto" : "smooth",
       block: "center",
     });
-    setTimeout(
-      () => {
-        setIsOver(true);
-        setTimeout(() => setIsOver(false), 700);
-      },
-      reduce ? 0 : 500,
-    );
   };
-
-  const firstImg = attached.find((a) => a.isImg);
 
   return (
     <div className="uk-landing">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
-
         .uk-landing {
           --uk-brand: #23b5b5;
           --uk-brand-ink: #04201F;
@@ -593,8 +357,8 @@ export default function UploadKitLanding() {
 
           background: var(--uk-bg);
           color: var(--uk-text);
-          font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-          font-size: 17px;
+          font-family: inherit;
+          font-size: 16px;
           line-height: 1.55;
           -webkit-font-smoothing: antialiased;
           overflow-x: hidden;
@@ -639,7 +403,7 @@ export default function UploadKitLanding() {
         }
 
         .uk-landing code, .uk-landing .uk-mono {
-          font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+          font-family: inherit;
         }
 
         .uk-muted {
@@ -763,8 +527,8 @@ export default function UploadKitLanding() {
 
         .uk-hero h1 {
           font-size: clamp(2.6rem, 1.5rem + 4.4vw, 4.8rem);
-          font-weight: 800;
-          letter-spacing: -0.04em;
+          font-weight: 700;
+          letter-spacing: -0.035em;
           margin-top: 1.1rem;
         }
 
@@ -966,17 +730,8 @@ export default function UploadKitLanding() {
           gap: 0.35rem;
           background: var(--uk-surface);
           transition: border-color 0.15s, background 0.15s, transform 0.15s;
-          cursor: pointer;
+          cursor: default;
           min-height: 118px;
-        }
-
-        .uk-dropzone:hover, .uk-dropzone.over {
-          border-color: var(--uk-brand);
-          background: color-mix(in srgb, var(--uk-brand) 8%, var(--uk-surface));
-        }
-
-        .uk-dropzone.shake {
-          animation: uk-shake 0.4s;
         }
 
         .uk-dropzone svg {
@@ -992,10 +747,6 @@ export default function UploadKitLanding() {
         .uk-dropzone small {
           font-size: 0.75rem;
           color: var(--uk-faint);
-        }
-
-        .uk-dropzone input {
-          display: none;
         }
 
         .uk-files {
@@ -1074,12 +825,6 @@ export default function UploadKitLanding() {
         .uk-icon-btn svg {
           width: 15px;
           height: 15px;
-        }
-
-        .uk-err {
-          font-size: 0.78rem;
-          color: var(--uk-rose);
-          min-height: 1.1em;
         }
 
         .uk-cart-row {
@@ -1166,41 +911,55 @@ export default function UploadKitLanding() {
           cursor: pointer;
         }
 
-        .uk-toggle input {
-          appearance: none;
-          width: 36px;
-          height: 20px;
+        .uk-switch {
+          display: inline-block;
+          width: 30px;
+          height: 17px;
+          flex: none;
           border-radius: 999px;
           background: var(--uk-surface-3);
           position: relative;
-          transition: background 0.15s;
-          margin: 0;
-          cursor: pointer;
         }
 
-        .uk-toggle input::after {
+        .uk-switch::after {
           content: "";
           position: absolute;
-          top: 3px;
-          left: 3px;
-          width: 14px;
-          height: 14px;
+          top: 2px;
+          left: 2px;
+          width: 13px;
+          height: 13px;
           border-radius: 50%;
           background: #fff;
-          transition: transform 0.15s;
         }
 
-        .uk-toggle input:checked {
+        .uk-switch.on {
           background: var(--uk-brand);
         }
 
-        .uk-toggle input:checked::after {
-          transform: translateX(16px);
+        .uk-switch.on::after {
+          transform: translateX(13px);
         }
 
-        .uk-landing input[type="range"] {
-          width: 100%;
-          accent-color: var(--uk-brand);
+        .uk-range-preview {
+          display: grid;
+          gap: 0.35rem;
+          color: var(--uk-muted);
+          font-size: 0.8rem;
+        }
+
+        .uk-range-track {
+          height: 6px;
+          border-radius: 999px;
+          background: var(--uk-surface-3);
+          overflow: hidden;
+        }
+
+        .uk-range-track i {
+          display: block;
+          width: 38%;
+          height: 100%;
+          border-radius: inherit;
+          background: var(--uk-brand);
         }
 
         .uk-pg-note {
@@ -1315,34 +1074,7 @@ export default function UploadKitLanding() {
           font-size: 0.85rem;
         }
 
-        .uk-toast {
-          position: fixed;
-          left: 50%;
-          bottom: 1.4rem;
-          transform: translate(-50%, 20px);
-          background: var(--uk-text);
-          color: var(--uk-bg);
-          padding: 0.7rem 1.1rem;
-          border-radius: var(--uk-r-pill);
-          font-size: 0.9rem;
-          font-weight: 600;
-          opacity: 0;
-          pointer-events: none;
-          transition: opacity 0.2s, transform 0.2s;
-          z-index: 60;
-          box-shadow: var(--uk-shadow);
-        }
 
-        .uk-toast.show {
-          opacity: 1;
-          transform: translate(-50%, 0);
-        }
-
-        @keyframes uk-shake {
-          0%, 100% { transform: translateX(0); }
-          25% { transform: translateX(-5px); }
-          75% { transform: translateX(5px); }
-        }
 
         @keyframes uk-pop {
           from { opacity: 0; transform: scale(0.96); }
@@ -1461,7 +1193,7 @@ export default function UploadKitLanding() {
           padding: 0 0.4rem;
           background: var(--uk-bg-2);
           color: var(--uk-brand);
-          font-family: "JetBrains Mono", monospace;
+          font-family: inherit;
           font-weight: 600;
           font-size: 0.85rem;
         }
@@ -1805,7 +1537,7 @@ export default function UploadKitLanding() {
                   type="button"
                   onClick={handleGoDemo}
                 >
-                  Try the live demo
+                  View the UI preview
                 </button>
               </div>
               <div className="uk-hero-facts" aria-label="Key facts">
@@ -1828,7 +1560,7 @@ export default function UploadKitLanding() {
             <div
               className="uk-playground"
               ref={playgroundRef}
-              aria-label="Interactive UploadKit demo"
+              aria-label="UploadKit UI preview"
             >
               <div className="uk-pg-tabs">
                 <div className="uk-tabs" role="tablist" aria-label="Demo view">
@@ -1856,12 +1588,12 @@ export default function UploadKitLanding() {
                   </button>
                 </div>
                 <span className="uk-pg-live">
-                  <span className="uk-dot" aria-hidden="true"></span>Live demo,
-                  real uploads
+                  <span className="uk-dot" aria-hidden="true"></span>UI preview,
+                  sample content
                 </span>
               </div>
 
-              {/* Customer panel */}
+              {/* Customer panel: visual-only product page preview */}
               <div
                 id="uk-panel-store"
                 role="tabpanel"
@@ -1871,19 +1603,7 @@ export default function UploadKitLanding() {
                 <div className="uk-store">
                   <div className="uk-store-img" aria-hidden="true">
                     <div className="uk-mug">
-                      {firstImg ? (
-                        <img
-                          src={firstImg.url}
-                          alt=""
-                          style={{ transform: `rotate(${firstImg.rot}deg)` }}
-                        />
-                      ) : (
-                        <span className="uk-ph">
-                          {attached.length
-                            ? "PDF attached to this order"
-                            : "Your design appears here"}
-                        </span>
-                      )}
+                      <span className="uk-ph">Your design appears here</span>
                     </div>
                   </div>
                   <div className="uk-store-info">
@@ -1891,42 +1611,11 @@ export default function UploadKitLanding() {
                     <div className="uk-price">$18.00 · Printed to order</div>
                     <div className="uk-field-label">
                       <span>Upload your artwork</span>
-                      <span
-                        className="uk-req"
-                        style={{ color: required ? "" : "var(--uk-faint)" }}
-                      >
-                        {required ? "Required" : "Optional"}
-                      </span>
+                      <span className="uk-req">Required</span>
                     </div>
-                    <label
-                      className={`uk-dropzone ${isOver ? "over" : ""} ${isShaking ? "shake" : ""}`}
-                      onAnimationEnd={() => setIsShaking(false)}
-                      onDragEnter={(e) => {
-                        e.preventDefault();
-                        setIsOver(true);
-                      }}
-                      onDragOver={(e) => {
-                        e.preventDefault();
-                        setIsOver(true);
-                      }}
-                      onDragLeave={(e) => {
-                        e.preventDefault();
-                        setIsOver(false);
-                      }}
-                      onDrop={(e) => {
-                        e.preventDefault();
-                        setIsOver(false);
-                        if (e.dataTransfer && e.dataTransfer.files.length) {
-                          addFiles(e.dataTransfer.files);
-                        }
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          fileInputRef.current?.click();
-                        }
-                      }}
-                      tabIndex={0}
+                    <div
+                      className="uk-dropzone"
+                      aria-label="Illustrative file upload area"
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -1940,97 +1629,26 @@ export default function UploadKitLanding() {
                         <path d="M12 16V5M7.5 9.5 12 5l4.5 4.5" />
                         <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
                       </svg>
-                      <b>Drag &amp; drop or click to browse</b>
-                      <small>{hintText}</small>
-                      <input
-                        ref={fileInputRef}
-                        type="file"
-                        accept={acceptList().join(",")}
-                        multiple={multi}
-                        onChange={(e) => {
-                          if (e.target.files && e.target.files.length) {
-                            addFiles(e.target.files);
-                          }
-                          e.target.value = "";
-                        }}
-                      />
-                    </label>
+                      <b>Drag &amp; drop or browse</b>
+                      <small>JPG, PNG, PDF · up to 10 MB</small>
+                    </div>
 
                     <div className="uk-files">
-                      {attached.map((it, idx) => (
-                        <div className="uk-file" key={`${it.file.name}-${idx}`}>
-                          <div className="uk-thumb">
-                            {it.isImg ? (
-                              <img
-                                src={it.url}
-                                alt=""
-                                style={{ transform: `rotate(${it.rot}deg)` }}
-                              />
-                            ) : (
-                              "PDF"
-                            )}
-                          </div>
-                          <div>
-                            <div className="uk-name">{it.file.name}</div>
-                            <div className="uk-meta">
-                              {fmtBytes(it.file.size) +
-                                (it.isImg ? " · image" : " · document")}
-                            </div>
-                          </div>
-                          <div className="uk-acts">
-                            {it.isImg && (
-                              <button
-                                type="button"
-                                className="uk-icon-btn"
-                                aria-label="Rotate image"
-                                onClick={() => handleRotate(idx)}
-                              >
-                                <svg
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                >
-                                  <path d="M21 12a9 9 0 1 1-3-6.7" />
-                                  <path d="M21 3v6h-6" />
-                                </svg>
-                              </button>
-                            )}
-                            <button
-                              type="button"
-                              className="uk-icon-btn"
-                              aria-label="Remove file"
-                              onClick={() => handleRemove(idx)}
-                            >
-                              <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                              >
-                                <path d="M6 6l12 12M18 6 6 18" />
-                              </svg>
-                            </button>
-                          </div>
+                      <div className="uk-file">
+                        <div className="uk-thumb">JPG</div>
+                        <div>
+                          <div className="uk-name">custom-mug-artwork.png</div>
+                          <div className="uk-meta">2.4 MB · image preview</div>
                         </div>
-                      ))}
+                        <span className="uk-badge done">Ready</span>
+                      </div>
                     </div>
 
-                    <div className="uk-err" role="alert">
-                      {errMsg}
-                    </div>
                     <div className="uk-cart-row">
-                      <button
-                        className="uk-btn uk-btn-primary uk-btn-sm"
-                        type="button"
-                        onClick={handleAddToCart}
-                      >
+                      <span className="uk-btn uk-btn-primary uk-btn-sm">
                         Add to cart
-                      </button>
-                      <span className="uk-cart-badge">Cart ({cartCount})</span>
+                      </span>
+                      <span className="uk-cart-badge">Cart (0)</span>
                     </div>
                   </div>
                 </div>
@@ -2040,70 +1658,49 @@ export default function UploadKitLanding() {
                     Field settings, as set in the admin
                   </div>
                   <div className="uk-ctl">
-                    <span id="uk-lbl-types">File types</span>
-                    <div
-                      className="uk-chips"
-                      role="group"
-                      aria-labelledby="uk-lbl-types"
-                    >
-                      {["jpg", "png", "pdf"].map((t) => (
-                        <button
-                          key={t}
-                          className="uk-chip"
-                          type="button"
-                          aria-pressed={types[t]}
-                          onClick={() =>
-                            setTypes((prev) => ({ ...prev, [t]: !prev[t] }))
-                          }
-                        >
-                          {t.toUpperCase()}
-                        </button>
-                      ))}
+                    <span>File types</span>
+                    <div className="uk-chips" aria-label="Accepted file types">
+                      <span className="uk-chip" aria-pressed="true">
+                        JPG
+                      </span>
+                      <span className="uk-chip" aria-pressed="true">
+                        PNG
+                      </span>
+                      <span className="uk-chip" aria-pressed="true">
+                        PDF
+                      </span>
                     </div>
                   </div>
                   <div className="uk-ctl">
-                    <label htmlFor="uk-maxSize">
-                      Size limit <span className="uk-mono">{maxSize} MB</span>
-                    </label>
-                    <input
-                      type="range"
-                      id="uk-maxSize"
-                      min="1"
-                      max="25"
-                      step="1"
-                      value={maxSize}
-                      onChange={(e) => setMaxSize(Number(e.target.value))}
-                    />
+                    <span>Size limit</span>
+                    <div className="uk-range-preview">
+                      <span>10 MB</span>
+                      <div className="uk-range-track">
+                        <i />
+                      </div>
+                    </div>
                   </div>
                   <div className="uk-ctl">
                     <span>Behavior</span>
                     <div className="uk-chips">
-                      <label className="uk-toggle">
-                        <input
-                          type="checkbox"
-                          checked={multi}
-                          onChange={(e) => setMulti(e.target.checked)}
-                        />{" "}
+                      <span className="uk-toggle">
+                        <i className="uk-switch on" />
                         Multiple files
-                      </label>
-                      <label className="uk-toggle">
-                        <input
-                          type="checkbox"
-                          checked={required}
-                          onChange={(e) => setRequired(e.target.checked)}
-                        />{" "}
+                      </span>
+                      <span className="uk-toggle">
+                        <i className="uk-switch on" />
                         Required before add to cart
-                      </label>
+                      </span>
                     </div>
                   </div>
                   <p className="uk-pg-note">
-                    Files stay in your browser. Nothing is uploaded from this
-                    demo page.
+                    Preview only — file selection and cart actions are not
+                    enabled on this landing page.
                   </p>
                 </div>
               </div>
 
-              {/* Merchant panel */}
+              {/* Merchant panel: sample dashboard rows, not live submissions */}
               <div
                 id="uk-panel-dash"
                 role="tabpanel"
@@ -2113,13 +1710,9 @@ export default function UploadKitLanding() {
                 <div className="uk-dash">
                   <div className="uk-dash-head">
                     <h4>Submissions</h4>
-                    <button
-                      className="uk-btn uk-btn-ghost uk-btn-sm"
-                      type="button"
-                      onClick={handleExportCsv}
-                    >
+                    <span className="uk-btn uk-btn-ghost uk-btn-sm">
                       Export CSV
-                    </button>
+                    </span>
                   </div>
                   <div className="uk-table">
                     <div className="uk-tr th">
@@ -2128,91 +1721,81 @@ export default function UploadKitLanding() {
                       <span>Status</span>
                       <span style={{ textAlign: "right" }}>Actions</span>
                     </div>
-                    {!orders.length ? (
-                      <div className="uk-empty">
-                        No submissions yet. Switch to Customer view, upload a
-                        file and add it to cart.
-                      </div>
-                    ) : (
-                      [...orders].reverse().map((o) => (
-                        <div className="uk-tr" key={o.no}>
-                          <span className="uk-ord">#{o.no}</span>
-                          <span className="uk-fl">
-                            {o.files.length ? (
-                              o.files.map((n, i) => (
-                                <span key={i} title={n}>
-                                  {n.length > 18 ? n.slice(0, 15) + "…" : n}
-                                </span>
-                              ))
-                            ) : (
-                              <span
-                                style={{
-                                  background: "transparent",
-                                  color: "var(--uk-faint)",
-                                  padding: 0,
-                                }}
-                              >
-                                No file (optional field)
-                              </span>
-                            )}
-                          </span>
-                          <span>
-                            <span
-                              className={`uk-badge ${o.done ? "done" : "pending"}`}
-                            >
-                              {o.done ? "Completed" : "Pending"}
-                            </span>
-                          </span>
-                          <span className="uk-acts">
-                            <button
-                              type="button"
-                              className="uk-icon-btn"
-                              aria-label="Download files"
-                              onClick={() =>
-                                say(
-                                  "In the real app this downloads the order's files.",
-                                )
-                              }
-                            >
-                              <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              >
-                                <path d="M12 3v12M8 11l4 4 4-4" />
-                                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
-                              </svg>
-                            </button>
-                            <button
-                              type="button"
-                              className="uk-icon-btn"
-                              aria-label={
-                                o.done ? "Mark pending" : "Mark completed"
-                              }
-                              onClick={() => handleToggleOrderDone(o.no)}
-                            >
-                              <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              >
-                                <path d="M5 12.5l4 4L19 7" />
-                              </svg>
-                            </button>
-                          </span>
-                        </div>
-                      ))
-                    )}
+                    <div className="uk-tr">
+                      <span className="uk-ord">#1042</span>
+                      <span className="uk-fl">
+                        <span>mug-artwork.png</span>
+                      </span>
+                      <span>
+                        <span className="uk-badge pending">Pending</span>
+                      </span>
+                      <span className="uk-acts" aria-hidden="true">
+                        <span className="uk-icon-btn">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M12 3v12M8 11l4 4 4-4" />
+                            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                          </svg>
+                        </span>
+                        <span className="uk-icon-btn">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M5 12.5l4 4L19 7" />
+                          </svg>
+                        </span>
+                      </span>
+                    </div>
+                    <div className="uk-tr">
+                      <span className="uk-ord">#1041</span>
+                      <span className="uk-fl">
+                        <span>portrait-final.pdf</span>
+                      </span>
+                      <span>
+                        <span className="uk-badge done">Completed</span>
+                      </span>
+                      <span className="uk-acts" aria-hidden="true">
+                        <span className="uk-icon-btn">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M12 3v12M8 11l4 4 4-4" />
+                            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                          </svg>
+                        </span>
+                        <span className="uk-icon-btn">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M5 12.5l4 4L19 7" />
+                          </svg>
+                        </span>
+                      </span>
+                    </div>
                   </div>
                   <p className="uk-pg-note" style={{ marginTop: "0.8rem" }}>
-                    In the real app, this lives inside your Shopify admin with
-                    every order&apos;s files ready to download.
+                    Sample submission rows shown for visual reference.
                   </p>
                 </div>
               </div>
@@ -2470,21 +2053,13 @@ export default function UploadKitLanding() {
                   type="button"
                   onClick={handleGoDemo}
                 >
-                  Try the demo again
+                  Back to UI preview
                 </button>
               </div>
             </div>
           </div>
         </section>
       </main>
-
-      <div
-        className={`uk-toast ${toastShow ? "show" : ""}`}
-        role="status"
-        aria-live="polite"
-      >
-        {toastMsg}
-      </div>
     </div>
   );
 }

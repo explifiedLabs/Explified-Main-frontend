@@ -382,8 +382,6 @@ export default function DownloaderLanding() {
   return (
     <div className="dl-landing" ref={rootRef}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
-
         .dl-landing {
           --dl-accent: #23b5b5;
           --dl-accent-600: #1a9797;
@@ -405,8 +403,8 @@ export default function DownloaderLanding() {
           --dl-radius: 18px;
           --dl-radius-sm: 12px;
           --dl-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.7);
-          --dl-font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
-          --dl-font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+          --dl-font-head: inherit;
+          --dl-font-body: inherit;
 
           position: relative;
           font-family: var(--dl-font-body);

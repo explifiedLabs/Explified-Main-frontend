@@ -345,21 +345,19 @@ export default function ConfettiFlowLanding() {
   return (
     <div className="cf-landing">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap');
-
         .cf-landing {
-          --cf-bg: #120F1C;
-          --cf-bg-2: #1A1626;
-          --cf-surface: #221C33;
-          --cf-surface-2: #2B2442;
-          --cf-line: rgba(255, 255, 255, 0.10);
-          --cf-line-strong: rgba(255, 255, 255, 0.24);
-          --cf-text: #F4F0FA;
-          --cf-muted: #A89FBE;
-          --cf-faint: #6E6688;
+          --cf-bg: #070b11;
+          --cf-bg-2: #0b1119;
+          --cf-surface: #0f1722;
+          --cf-surface-2: #151f2d;
+          --cf-line: rgba(255, 255, 255, 0.08);
+          --cf-line-strong: rgba(255, 255, 255, 0.14);
+          --cf-text: #e9eef4;
+          --cf-muted: #b4c0cc;
+          --cf-faint: #8593a3;
           --cf-accent: #23b5b5;
-          --cf-accent-ink: #06201F;
-          --cf-accent-hover: #3CC9C9;
+          --cf-accent-ink: #031313;
+          --cf-accent-hover: #8fe0e0;
           --cf-lime: #C6F25A;
           --cf-sky: #58D3FF;
           --cf-gold: #FFC857;
@@ -370,12 +368,14 @@ export default function ConfettiFlowLanding() {
           --cf-r-lg: 22px;
           --cf-r-pill: 999px;
 
-          background: var(--cf-bg);
+          background:
+            radial-gradient(900px 500px at 15% -10%, rgba(35, 181, 181, 0.16), transparent 60%),
+            radial-gradient(700px 400px at 95% 10%, rgba(35, 181, 181, 0.09), transparent 60%),
+            var(--cf-bg);
           color: var(--cf-text);
-          font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-          font-optical-sizing: auto;
-          font-size: 17px;
-          line-height: 1.55;
+          font-family: inherit;
+          font-size: 16px;
+          line-height: 1.6;
           -webkit-font-smoothing: antialiased;
           overflow-x: hidden;
         }
@@ -502,7 +502,7 @@ export default function ConfettiFlowLanding() {
 
         .cf-hero h1 {
           font-size: clamp(2.7rem, 1.6rem + 4.6vw, 5.1rem);
-          font-weight: 800;
+          font-weight: 700;
           letter-spacing: -0.035em;
         }
 
@@ -624,7 +624,7 @@ export default function ConfettiFlowLanding() {
           aspect-ratio: 1;
           border-radius: 10px;
           background:
-            radial-gradient(60% 50% at 30% 30%, color-mix(in srgb, var(--cf-violet) 55%, transparent), transparent 70%),
+            radial-gradient(60% 50% at 30% 30%, color-mix(in srgb, var(--cf-accent) 42%, transparent), transparent 70%),
             radial-gradient(50% 50% at 75% 75%, color-mix(in srgb, var(--cf-sky) 55%, transparent), transparent 70%),
             var(--cf-surface-2);
         }
@@ -1096,7 +1096,7 @@ export default function ConfettiFlowLanding() {
           padding: clamp(2.2rem, 5vw, 4rem);
           text-align: center;
           background:
-            radial-gradient(60% 80% at 15% 100%, color-mix(in srgb, var(--cf-violet) 22%, transparent), transparent 60%),
+            radial-gradient(60% 80% at 15% 100%, color-mix(in srgb, var(--cf-accent) 22%, transparent), transparent 60%),
             radial-gradient(50% 70% at 90% 0%, color-mix(in srgb, var(--cf-accent) 20%, transparent), transparent 60%),
             var(--cf-surface);
         }

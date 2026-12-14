@@ -378,8 +378,6 @@ export default function SecureNotesLanding() {
   return (
     <div className="sn-landing" ref={rootRef}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
-
         .sn-landing {
           --sn-accent: #23b5b5;
           --sn-accent-600: #1a9797;
@@ -401,8 +399,8 @@ export default function SecureNotesLanding() {
           --sn-radius: 18px;
           --sn-radius-sm: 12px;
           --sn-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.7);
-          --sn-font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
-          --sn-font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+          --sn-font-head: inherit;
+          --sn-font-body: inherit;
 
           position: relative;
           font-family: var(--sn-font-body);

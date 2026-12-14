@@ -43,6 +43,8 @@ import UpsellFlowLanding from "./components/pages/UpsellFlowLanding.jsx";
 import CartMendLanding from "./components/pages/CartMendLanding.jsx";
 import CrossCurrencyLanding from "./components/pages/CrossCurrencyLanding.jsx";
 import FormMakerLanding from "./components/pages/FormMakerLanding.jsx";
+import StockSignalLanding from "./components/pages/StockSignalLanding.jsx";
+import AnnounceMateLanding from "./components/pages/AnnounceMateLanding.jsx";
 
 const ExplifiedBlog = lazy(() => import("./components/pages/BlogPage"));
 const BlogPostDetail = lazy(() => import("./components/pages/BlogPostDetail"));
@@ -87,6 +89,8 @@ function AppRoutes() {
             <Route path="cartmend" element={<CartMendLanding />} />
             <Route path="crosscurrency" element={<CrossCurrencyLanding />} />
             <Route path="formmaker" element={<FormMakerLanding />} />
+            <Route path="stocksignal" element={<StockSignalLanding />} />
+            <Route path="announcemate" element={<AnnounceMateLanding />} />
             <Route path="blog" element={<ExplifiedBlog />} />
             <Route path="blog/:slug" element={<BlogPostDetail />} />
             <Route path="about" element={<AboutUs />} />

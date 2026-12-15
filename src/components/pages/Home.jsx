@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import ExplifiedCTA from "../sections/ExplifiedCTA";
+import GameAppsSection from "../sections/GameAppsSection";
+import BrandsSection from "../sections/BrandsSection";
+import BlogSection from "../sections/BlogSection";
 import ExplifiedSection from "../sections/ExplifiedSection";
 import Hero from "../sections/Hero";
 // import IntegrationScroller from "../sections/IntegrationScroller";
@@ -27,6 +30,9 @@ export default function Home() {
       {/* <ContentLabs /> */}
       <FeaturedProducts />
       {/* <WhyExplified /> */}
+      <GameAppsSection />
+      <BrandsSection />
+      <BlogSection />
       <ExplifiedCTA />
       <GetAdvisoryModal
         isOpen={isModalOpen}
@@ -35,4 +41,3 @@ export default function Home() {
     </>
   );
 }
-

@@ -19,7 +19,7 @@ const GetAdvisoryModal = ({
   onClose,
   title = "Advisory",
   subtitle,
-  buttonText,
+  buttonText = "Get Consultation",
 }) => {
   const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(false);

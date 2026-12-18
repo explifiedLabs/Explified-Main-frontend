@@ -46,6 +46,8 @@ import FormMakerLanding from "./components/pages/FormMakerLanding.jsx";
 import StockSignalLanding from "./components/pages/StockSignalLanding.jsx";
 import AnnounceMateLanding from "./components/pages/AnnounceMateLanding.jsx";
 import FigmaToCodeLanding from "./components/pages/FigmaToCodeLanding.jsx";
+import GlyphLanding from "./components/pages/GlyphLanding.jsx";
+import InteractionsCloneLanding from "./components/pages/InteractionsCloneLanding.jsx";
 
 const ExplifiedBlog = lazy(() => import("./components/pages/BlogPage"));
 const BlogPostDetail = lazy(() => import("./components/pages/BlogPostDetail"));
@@ -76,6 +78,11 @@ function AppRoutes() {
             <Route path="zerobg" element={<ZeroBGLanding />} />
             <Route path="wireframerai" element={<WireframerAILanding />} />
             <Route path="figma-to-code" element={<FigmaToCodeLanding />} />
+            <Route path="glyph" element={<GlyphLanding />} />
+            <Route
+              path="interactions-clone"
+              element={<InteractionsCloneLanding />}
+            />
             <Route path="verdict" element={<VerdictLanding />} />
             <Route path="summify" element={<SummifyLandingNew />} />
             <Route path="progress" element={<ProgrssLanding />} />

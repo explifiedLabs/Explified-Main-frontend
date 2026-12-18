@@ -48,6 +48,10 @@ import AnnounceMateLanding from "./components/pages/AnnounceMateLanding.jsx";
 import FigmaToCodeLanding from "./components/pages/FigmaToCodeLanding.jsx";
 import GlyphLanding from "./components/pages/GlyphLanding.jsx";
 import InteractionsCloneLanding from "./components/pages/InteractionsCloneLanding.jsx";
+import IsomectiveLanding from "./components/pages/IsomectiveLanding.jsx";
+import LinkToDocumentLanding from "./components/pages/LinkToDocumentLanding.jsx";
+import MapsIntoFigmaLanding from "./components/pages/MapsIntoFigmaLanding.jsx";
+import MobileUIKitBuilderLanding from "./components/pages/MobileUIKitBuilderLanding.jsx";
 
 const ExplifiedBlog = lazy(() => import("./components/pages/BlogPage"));
 const BlogPostDetail = lazy(() => import("./components/pages/BlogPostDetail"));
@@ -83,6 +87,10 @@ function AppRoutes() {
               path="interactions-clone"
               element={<InteractionsCloneLanding />}
             />
+            <Route path="isomective" element={<IsomectiveLanding />} />
+            <Route path="link-to-document" element={<LinkToDocumentLanding />} />
+            <Route path="maps-into-figma" element={<MapsIntoFigmaLanding />} />
+            <Route path="mobile-ui-kit-builder" element={<MobileUIKitBuilderLanding />} />
             <Route path="verdict" element={<VerdictLanding />} />
             <Route path="summify" element={<SummifyLandingNew />} />
             <Route path="progress" element={<ProgrssLanding />} />

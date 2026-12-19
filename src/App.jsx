@@ -27,6 +27,13 @@ import OrbitDash from "./components/pages/Orbitdash.jsx";
 import PulseSync from "./components/pages/Pulsesync.jsx";
 import CardlyticsLanding from "./components/pages/CardlyticsLanding.jsx";
 import ZeroBGLanding from "./components/pages/ZeroBGLanding.jsx";
+import RemoveBGLanding from "./components/pages/RemoveBGLanding.jsx";
+import SectionBuilderLanding from "./components/pages/SectionBuilderLanding.jsx";
+import SmartFlowLanding from "./components/pages/SmartFlowLanding.jsx";
+import ToPathsLanding from "./components/pages/ToPathsLanding.jsx";
+import WireframerAIV2Landing from "./components/pages/WireframerAIV2Landing.jsx";
+import SkeletonLoaderLanding from "./components/pages/SkeletonLoaderLanding.jsx";
+import StockerLanding from "./components/pages/StockerLanding.jsx";
 import WireframerAILanding from "./components/pages/WireframerAILanding.jsx";
 import VerdictLanding from "./components/pages/VerdictLanding.jsx";
 import ProgrssLanding from "./components/pages/ProgrssLanding.jsx";
@@ -80,6 +87,13 @@ function AppRoutes() {
             <Route index element={<Home />} />
             <Route path="cardlytics" element={<CardlyticsLanding />} />
             <Route path="zerobg" element={<ZeroBGLanding />} />
+            <Route path="removebg" element={<RemoveBGLanding />} />
+            <Route path="section-builder" element={<SectionBuilderLanding />} />
+            <Route path="smartflow" element={<SmartFlowLanding />} />
+            <Route path="to-paths" element={<ToPathsLanding />} />
+            <Route path="wireframer-ai" element={<WireframerAIV2Landing />} />
+            <Route path="skeleton-loader" element={<SkeletonLoaderLanding />} />
+            <Route path="stocker" element={<StockerLanding />} />
             <Route path="wireframerai" element={<WireframerAILanding />} />
             <Route path="figma-to-code" element={<FigmaToCodeLanding />} />
             <Route path="glyph" element={<GlyphLanding />} />
@@ -88,9 +102,15 @@ function AppRoutes() {
               element={<InteractionsCloneLanding />}
             />
             <Route path="isomective" element={<IsomectiveLanding />} />
-            <Route path="link-to-document" element={<LinkToDocumentLanding />} />
+            <Route
+              path="link-to-document"
+              element={<LinkToDocumentLanding />}
+            />
             <Route path="maps-into-figma" element={<MapsIntoFigmaLanding />} />
-            <Route path="mobile-ui-kit-builder" element={<MobileUIKitBuilderLanding />} />
+            <Route
+              path="mobile-ui-kit-builder"
+              element={<MobileUIKitBuilderLanding />}
+            />
             <Route path="verdict" element={<VerdictLanding />} />
             <Route path="summify" element={<SummifyLandingNew />} />
             <Route path="progress" element={<ProgrssLanding />} />

@@ -93,12 +93,11 @@ function AppRoutes() {
             <Route path="section-builder" element={<SectionBuilderLanding />} />
             <Route path="smartflow" element={<SmartFlowLanding />} />
             <Route path="to-paths" element={<ToPathsLanding />} />
-            <Route path="wireframer-ai" element={<WireframerAIV2Landing />} />
             <Route path="skeleton-loader" element={<SkeletonLoaderLanding />} />
             <Route path="stocker" element={<StockerLanding />} />
             <Route path="theme-switcher" element={<ThemeSwitcherLanding />} />
             <Route path="squish" element={<SquishLanding />} />
-            <Route path="wireframerai" element={<WireframerAILanding />} />
+            <Route path="wireframerai" element={<WireframerAIV2Landing />} />
             <Route path="figma-to-code" element={<FigmaToCodeLanding />} />
             <Route path="glyph" element={<GlyphLanding />} />
             <Route

@@ -34,6 +34,8 @@ import ToPathsLanding from "./components/pages/ToPathsLanding.jsx";
 import WireframerAIV2Landing from "./components/pages/WireframerAIV2Landing.jsx";
 import SkeletonLoaderLanding from "./components/pages/SkeletonLoaderLanding.jsx";
 import StockerLanding from "./components/pages/StockerLanding.jsx";
+import ThemeSwitcherLanding from "./components/pages/ThemeSwitcherLanding.jsx";
+import SquishLanding from "./components/pages/SquishLanding.jsx";
 import WireframerAILanding from "./components/pages/WireframerAILanding.jsx";
 import VerdictLanding from "./components/pages/VerdictLanding.jsx";
 import ProgrssLanding from "./components/pages/ProgrssLanding.jsx";
@@ -94,6 +96,8 @@ function AppRoutes() {
             <Route path="wireframer-ai" element={<WireframerAIV2Landing />} />
             <Route path="skeleton-loader" element={<SkeletonLoaderLanding />} />
             <Route path="stocker" element={<StockerLanding />} />
+            <Route path="theme-switcher" element={<ThemeSwitcherLanding />} />
+            <Route path="squish" element={<SquishLanding />} />
             <Route path="wireframerai" element={<WireframerAILanding />} />
             <Route path="figma-to-code" element={<FigmaToCodeLanding />} />
             <Route path="glyph" element={<GlyphLanding />} />

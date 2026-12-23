@@ -61,6 +61,10 @@ import IsomectiveLanding from "./components/pages/IsomectiveLanding.jsx";
 import LinkToDocumentLanding from "./components/pages/LinkToDocumentLanding.jsx";
 import MapsIntoFigmaLanding from "./components/pages/MapsIntoFigmaLanding.jsx";
 import MobileUIKitBuilderLanding from "./components/pages/MobileUIKitBuilderLanding.jsx";
+import FontDeckLanding from "./components/pages/FontDeckLanding.jsx";
+import FrameEditLanding from "./components/pages/FrameEditLanding.jsx";
+import SmartExporterLanding from "./components/pages/SmartExporterLanding.jsx";
+import QRCodeCanvasLanding from "./components/pages/QRCodeCanvasLanding.jsx";
 
 const ExplifiedBlog = lazy(() => import("./components/pages/BlogPage"));
 const BlogPostDetail = lazy(() => import("./components/pages/BlogPostDetail"));
@@ -114,6 +118,10 @@ function AppRoutes() {
               path="mobile-ui-kit-builder"
               element={<MobileUIKitBuilderLanding />}
             />
+            <Route path="fontdeck" element={<FontDeckLanding />} />
+            <Route path="frameedit" element={<FrameEditLanding />} />
+            <Route path="smart-explorer" element={<SmartExporterLanding />} />
+            <Route path="qr-code-canvas" element={<QRCodeCanvasLanding />} />
             <Route path="verdict" element={<VerdictLanding />} />
             <Route path="summify" element={<SummifyLandingNew />} />
             <Route path="progress" element={<ProgrssLanding />} />

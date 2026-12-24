@@ -65,6 +65,9 @@ import FontDeckLanding from "./components/pages/FontDeckLanding.jsx";
 import FrameEditLanding from "./components/pages/FrameEditLanding.jsx";
 import SmartExporterLanding from "./components/pages/SmartExporterLanding.jsx";
 import QRCodeCanvasLanding from "./components/pages/QRCodeCanvasLanding.jsx";
+import WavesCurvesLanding from "./components/pages/WavesCurvesLanding.jsx";
+import PDFImageExtractorLanding from "./components/pages/PDFImageExtractorLanding.jsx";
+import AvatarFlowLanding from "./components/pages/AvatarFlowLanding.jsx";
 
 const ExplifiedBlog = lazy(() => import("./components/pages/BlogPage"));
 const BlogPostDetail = lazy(() => import("./components/pages/BlogPostDetail"));
@@ -122,6 +125,12 @@ function AppRoutes() {
             <Route path="frameedit" element={<FrameEditLanding />} />
             <Route path="smart-explorer" element={<SmartExporterLanding />} />
             <Route path="qr-code-canvas" element={<QRCodeCanvasLanding />} />
+            <Route path="avatarflow" element={<AvatarFlowLanding />} />
+            <Route
+              path="pdf-image-extractor"
+              element={<PDFImageExtractorLanding />}
+            />
+            <Route path="waves-curves" element={<WavesCurvesLanding />} />
             <Route path="verdict" element={<VerdictLanding />} />
             <Route path="summify" element={<SummifyLandingNew />} />
             <Route path="progress" element={<ProgrssLanding />} />

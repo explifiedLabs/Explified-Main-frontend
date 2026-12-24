@@ -65,6 +65,11 @@ import FontDeckLanding from "./components/pages/FontDeckLanding.jsx";
 import FrameEditLanding from "./components/pages/FrameEditLanding.jsx";
 import SmartExporterLanding from "./components/pages/SmartExporterLanding.jsx";
 import QRCodeCanvasLanding from "./components/pages/QRCodeCanvasLanding.jsx";
+import GifExportLanding from "./components/pages/GifExportLanding.jsx";
+import ComponentDifferenceLanding from "./components/pages/ComponentDifferenceLanding.jsx";
+import IconGeneratorLanding from "./components/pages/IconGeneratorLanding.jsx";
+import DesignTokenLanding from "./components/pages/DesignTokenLanding.jsx";
+import ColorPaletteLanding from "./components/pages/ColorPaletteLanding.jsx";
 import WavesCurvesLanding from "./components/pages/WavesCurvesLanding.jsx";
 import PDFImageExtractorLanding from "./components/pages/PDFImageExtractorLanding.jsx";
 import AvatarFlowLanding from "./components/pages/AvatarFlowLanding.jsx";
@@ -131,6 +136,20 @@ function AppRoutes() {
               element={<PDFImageExtractorLanding />}
             />
             <Route path="waves-curves" element={<WavesCurvesLanding />} />
+            <Route
+              path="color-palette-generator"
+              element={<ColorPaletteLanding />}
+            />
+            <Route
+              path="design-token-generator"
+              element={<DesignTokenLanding />}
+            />
+            <Route path="icon-generator" element={<IconGeneratorLanding />} />
+            <Route
+              path="component-difference"
+              element={<ComponentDifferenceLanding />}
+            />
+            <Route path="gif-export" element={<GifExportLanding />} />
             <Route path="verdict" element={<VerdictLanding />} />
             <Route path="summify" element={<SummifyLandingNew />} />
             <Route path="progress" element={<ProgrssLanding />} />

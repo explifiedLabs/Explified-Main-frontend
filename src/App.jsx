@@ -69,6 +69,8 @@ import GifExportLanding from "./components/pages/GifExportLanding.jsx";
 import ComponentDifferenceLanding from "./components/pages/ComponentDifferenceLanding.jsx";
 import IconGeneratorLanding from "./components/pages/IconGeneratorLanding.jsx";
 import DesignTokenLanding from "./components/pages/DesignTokenLanding.jsx";
+import TableFlowLanding from "./components/pages/TableFlowLanding.jsx";
+import SlideFlowLanding from "./components/pages/SlideFlowLanding.jsx";
 import ColorPaletteLanding from "./components/pages/ColorPaletteLanding.jsx";
 import WavesCurvesLanding from "./components/pages/WavesCurvesLanding.jsx";
 import PDFImageExtractorLanding from "./components/pages/PDFImageExtractorLanding.jsx";
@@ -140,6 +142,8 @@ function AppRoutes() {
               path="color-palette-generator"
               element={<ColorPaletteLanding />}
             />
+            <Route path="slideflow" element={<SlideFlowLanding />} />
+            <Route path="tableflow" element={<TableFlowLanding />} />
             <Route
               path="design-token-generator"
               element={<DesignTokenLanding />}

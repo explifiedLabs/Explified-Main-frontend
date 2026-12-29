@@ -75,6 +75,7 @@ import ColorPaletteLanding from "./components/pages/ColorPaletteLanding.jsx";
 import WavesCurvesLanding from "./components/pages/WavesCurvesLanding.jsx";
 import PDFImageExtractorLanding from "./components/pages/PDFImageExtractorLanding.jsx";
 import AvatarFlowLanding from "./components/pages/AvatarFlowLanding.jsx";
+import TaskFlowLanding from "./components/pages/TaskFlowLanding.jsx";
 
 const ExplifiedBlog = lazy(() => import("./components/pages/BlogPage"));
 const BlogPostDetail = lazy(() => import("./components/pages/BlogPostDetail"));
@@ -101,7 +102,7 @@ function AppRoutes() {
         <Routes>
           <Route path="/" element={<LandingLayout />}>
             <Route index element={<Home />} />
-            <Route path="cardlytics" element={<CardlyticsLanding />} />
+            {/* Figma */}
             <Route path="zerobg" element={<ZeroBGLanding />} />
             <Route path="removebg" element={<RemoveBGLanding />} />
             <Route path="section-builder" element={<SectionBuilderLanding />} />
@@ -154,14 +155,18 @@ function AppRoutes() {
               element={<ComponentDifferenceLanding />}
             />
             <Route path="gif-export" element={<GifExportLanding />} />
-            <Route path="verdict" element={<VerdictLanding />} />
+            {/* Trello */}
             <Route path="summify" element={<SummifyLandingNew />} />
             <Route path="progress" element={<ProgrssLanding />} />
-            <Route path="confettiflow" element={<ConfettiFlowLanding />} />
-            <Route path="uploadkit" element={<UploadKitLanding />} />
             <Route path="boardbrief" element={<BoardBriefLanding />} />
-            <Route path="securenotes" element={<SecureNotesLanding />} />
+            <Route path="cardlytics" element={<CardlyticsLanding />} />
             <Route path="downloader" element={<DownloaderLanding />} />
+            <Route path="securenotes" element={<SecureNotesLanding />} />
+            <Route path="taskflow" element={<TaskFlowLanding />} />
+            {/* Shopify */}
+            <Route path="verdict" element={<VerdictLanding />} />
+            <Route path="uploadkit" element={<UploadKitLanding />} />
+            <Route path="confettiflow" element={<ConfettiFlowLanding />} />
             <Route path="bloglift" element={<BlogLiftLanding />} />
             <Route path="stocklyn" element={<StockLynLanding />} />
             <Route path="localemate" element={<LocaleMateLanding />} />
@@ -171,6 +176,7 @@ function AppRoutes() {
             <Route path="formmaker" element={<FormMakerLanding />} />
             <Route path="stocksignal" element={<StockSignalLanding />} />
             <Route path="announcemate" element={<AnnounceMateLanding />} />
+            {/* // */}
             <Route path="blog" element={<ExplifiedBlog />} />
             <Route path="blog/:slug" element={<BlogPostDetail />} />
             <Route path="about" element={<AboutUs />} />

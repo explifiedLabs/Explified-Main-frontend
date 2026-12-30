@@ -76,6 +76,8 @@ import WavesCurvesLanding from "./components/pages/WavesCurvesLanding.jsx";
 import PDFImageExtractorLanding from "./components/pages/PDFImageExtractorLanding.jsx";
 import AvatarFlowLanding from "./components/pages/AvatarFlowLanding.jsx";
 import TaskFlowLanding from "./components/pages/TaskFlowLanding.jsx";
+import BoardDeclutterLanding from "./components/pages/BoardDeclutterLanding.jsx";
+import SmartAttachmentsLanding from "./components/pages/SmartAttachmentsLanding.jsx";
 
 const ExplifiedBlog = lazy(() => import("./components/pages/BlogPage"));
 const BlogPostDetail = lazy(() => import("./components/pages/BlogPostDetail"));
@@ -156,13 +158,19 @@ function AppRoutes() {
             />
             <Route path="gif-export" element={<GifExportLanding />} />
             {/* Trello */}
-            <Route path="summify" element={<SummifyLandingNew />} />
-            <Route path="progress" element={<ProgrssLanding />} />
             <Route path="boardbrief" element={<BoardBriefLanding />} />
             <Route path="cardlytics" element={<CardlyticsLanding />} />
             <Route path="downloader" element={<DownloaderLanding />} />
             <Route path="securenotes" element={<SecureNotesLanding />} />
             <Route path="taskflow" element={<TaskFlowLanding />} />
+            <Route path="board-declutter" element={<BoardDeclutterLanding />} />
+            <Route path="easy-approve" element={<EasyApproveLanding />} />
+            <Route path="progress" element={<ProgrssLanding />} />
+            <Route path="summify" element={<SummifyLandingNew />} />
+            <Route
+              path="smart-attachments"
+              element={<SmartAttachmentsLanding />}
+            />
             {/* Shopify */}
             <Route path="verdict" element={<VerdictLanding />} />
             <Route path="uploadkit" element={<UploadKitLanding />} />

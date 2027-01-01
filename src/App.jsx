@@ -78,6 +78,12 @@ import AvatarFlowLanding from "./components/pages/AvatarFlowLanding.jsx";
 import TaskFlowLanding from "./components/pages/TaskFlowLanding.jsx";
 import BoardDeclutterLanding from "./components/pages/BoardDeclutterLanding.jsx";
 import SmartAttachmentsLanding from "./components/pages/SmartAttachmentsLanding.jsx";
+import EasyApproveLanding from "./components/pages/EasyApproveLanding.jsx";
+import QuickShotLanding from "./components/pages/QuickShotLanding.jsx";
+import DocifyWebLanding from "./components/pages/DocifyWebLanding.jsx";
+import PauseCardLanding from "./components/pages/PauseCardLanding.jsx";
+import VidSumLanding from "./components/pages/VidSumLanding.jsx";
+import CommentAILanding from "./components/pages/CommentAILanding.jsx";
 
 const ExplifiedBlog = lazy(() => import("./components/pages/BlogPage"));
 const BlogPostDetail = lazy(() => import("./components/pages/BlogPostDetail"));
@@ -171,6 +177,11 @@ function AppRoutes() {
               path="smart-attachments"
               element={<SmartAttachmentsLanding />}
             />
+            <Route path="quickshot" element={<QuickShotLanding />} />
+            <Route path="docify-web" element={<DocifyWebLanding />} />
+            <Route path="pause-card" element={<PauseCardLanding />} />
+            <Route path="vidsum" element={<VidSumLanding />} />
+            <Route path="comment-ai" element={<CommentAILanding />} />
             {/* Shopify */}
             <Route path="verdict" element={<VerdictLanding />} />
             <Route path="uploadkit" element={<UploadKitLanding />} />
